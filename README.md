@@ -4,6 +4,8 @@ Aplicación React para análisis local de imágenes y biblioteca privada opciona
 
 El administrador dispone de la pestaña **Análisis forense**, que agrupa los campos disponibles de dispositivo, objetivo, captura, fechas, color y GPS. Los valores provienen de etiquetas embebidas y no son prueba de autenticidad. La ausencia de una etiqueta no demuestra que nunca existiera. La comparación de EXIF en JPEG examina la estructura del archivo; en otros formatos no se determina la presencia de ese bloque con esa comprobación.
 
+La ubicación del dispositivo al subir es opcional: se solicita mediante el navegador y solo se guarda al confirmar la subida. El administrador puede consultar coordenadas, precisión, hora del dispositivo y fecha de guardado del servidor. Son datos distintos del GPS de la fotografía y no prueban la posición real. Para habilitarla, ejecuta `ubicacion.sql` una vez en SQL Editor después de `supabase.sql`. Las imágenes anteriores no adquieren ubicación retroactivamente. La geolocalización requiere HTTPS, permiso y compatibilidad del navegador.
+
 ## Desarrollo
 
 Instala Node.js, ejecuta `npm install`, `npm run dev`, `npm test` y `npm run build`. El analizador local funciona sin configuración de nube.
