@@ -2,6 +2,8 @@
 
 Aplicación React para análisis local de imágenes y biblioteca privada opcional. El análisis se ejecuta en el navegador; la subida a Supabase ocurre solo al elegir archivos en la biblioteca. Los originales se guardan y descargan sin transformación, conservando los metadatos incluidos. No se convierte un archivo de otro formato a JPG.
 
+El administrador dispone de la pestaña **Análisis forense**, que agrupa los campos disponibles de dispositivo, objetivo, captura, fechas, color y GPS. Los valores provienen de etiquetas embebidas y no son prueba de autenticidad. La ausencia de una etiqueta no demuestra que nunca existiera. La comparación de EXIF en JPEG examina la estructura del archivo; en otros formatos no se determina la presencia de ese bloque con esa comprobación.
+
 ## Desarrollo
 
 Instala Node.js, ejecuta `npm install`, `npm run dev`, `npm test` y `npm run build`. El analizador local funciona sin configuración de nube.
