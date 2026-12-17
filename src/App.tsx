@@ -1,12 +1,13 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { analyze, tag, type Photo } from './analysis';
 import { Camera, ShieldCheck, Upload } from 'lucide-react';
-import Library from './Library';
 
-export default function App(){
+export default function App({archivo}:{archivo:File|null}){
  const [photos,setPhotos]=useState<Photo[]>([]); const [selected,setSelected]=useState(''); const [tab,setTab]=useState('Resumen'); const [message,setMessage]=useState(''); const [query,setQuery]=useState(''); const [zoom,setZoom]=useState(1);
  const photo=photos.find(p=>p.id===selected);
  async function add(files:FileList|File[]){for(const file of Array.from(files)){try{setMessage(`Analizando ${file.name}…`); const p=await analyze(file); setPhotos(old=>[...old,p]); setSelected(p.id);}catch(e){setMessage(`${file.name}: ${e instanceof Error?e.message:'Error'}`); return;}}setMessage('');}
+ const lastFile=useRef<File|null>(null);
+ useEffect(()=>{if(archivo && lastFile.current!==archivo){lastFile.current=archivo;void add([archivo]);}},[archivo]);
  function remove(p:Photo){URL.revokeObjectURL(p.url);setPhotos(old=>old.filter(x=>x.id!==p.id));setSelected('');}
  function report(p:Photo){const {file,url,...data}=p; const blob=new Blob([JSON.stringify({archivo:file.name,tamaño:file.size,fechaInforme:new Date().toISOString(),...data},null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='informe-phototrace.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
  const fields=['Make','Model','Software','DateTimeOriginal','DateTimeDigitized','OffsetTimeOriginal','Orientation','ISOSpeedRatings','FNumber','ExposureTime','FocalLength','Flash'];
@@ -21,5 +22,5 @@ export default function App(){
  {tab==='Metadatos'&&<div><label>Buscar etiquetas <input value={query} onChange={e=>setQuery(e.target.value)}/></label>{Object.entries(groups).filter(([,v])=>v&&typeof v==='object').map(([group,values])=><details key={group} className="my-3"><summary>{group}</summary>{Object.entries(values).filter(([k])=>k.toLowerCase().includes(query.toLowerCase())).map(([k,v])=><p className="break-all border-b border-slate-800 py-2" key={k}><b>{k}:</b> {typeof v==='object'?JSON.stringify(v):String(v)}</p>)}</details>)}</div>}
  {tab==='Investigación'&&<div><p>Registra rótulos, edificios, matrículas, conclusiones y fuentes. Las observaciones no son identificaciones verificadas.</p>{photo.width&&<><label className="block my-3">Zoom <input type="range" min="1" max="4" step="0.25" value={zoom} onChange={e=>setZoom(Number(e.target.value))}/> {zoom}×</label><div className="overflow-auto max-h-96 bg-slate-950"><img src={photo.url} alt="Vista ampliada de la imagen" style={{width:`${zoom*100}%`,maxWidth:'none'}}/></div></>}<textarea aria-label="Pistas y conclusiones" className="my-3 min-h-40 w-full" value={photo.notes} onChange={e=>setPhotos(old=>old.map(p=>p.id===photo.id?{...p,notes:e.target.value}:p))}/><a href="https://lens.google.com/" target="_blank" rel="noreferrer">Abrir Google Lens voluntariamente</a></div>}
  {tab==='Comparar'&&<div>{photos.filter(p=>p.id!==photo.id).length?photos.filter(p=>p.id!==photo.id).map(p=><div key={p.id} className="mb-4 overflow-auto"><h3 className="font-bold">{photo.file.name} / {p.file.name}</h3><table className="w-full text-left text-sm"><tbody>{[['Formato',photo.format,p.format],['Tamaño',`${photo.file.size} bytes`,`${p.file.size} bytes`],['Resolución',`${photo.width??'?'} × ${photo.height??'?'}`,`${p.width??'?'} × ${p.height??'?'}`],['SHA-256',photo.hash,p.hash],['Fecha EXIF',tag(photo.tags,'DateTimeOriginal')||'No identificada',tag(p.tags,'DateTimeOriginal')||'No identificada'],['Cámara',tag(photo.tags,'Model')||'No identificada',tag(p.tags,'Model')||'No identificada'],['GPS',photo.tags.gps?'Detectado':'No identificado',p.tags.gps?'Detectado':'No identificado'],['Grupos de metadatos',Object.keys(photo.tags).join(', '),Object.keys(p.tags).join(', ')]].map(([label,a,b])=><tr key={label} className="border-b border-slate-700"><th className="p-2">{label}</th><td className="break-all p-2">{a}</td><td className="break-all p-2">{b}</td></tr>)}</tbody></table></div>):<p>Añade una segunda imagen para comparar.</p>}<p className="text-slate-400">Las diferencias no demuestran manipulación.</p></div>}
- </section>}</div><Library/></main>
+ </section>}</div></main>
 }
