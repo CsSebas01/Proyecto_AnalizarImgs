@@ -1,0 +1,2 @@
+@import 'tailwindcss';
+body{margin:0;background:#080e1a;color:#e5edf9;font-family:system-ui,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid #38516e;border-radius:.5rem;padding:.55rem .85rem;background:#17283d;color:#e5edf9}input,textarea,select{background:#101b2c;color:#edf5ff;border:1px solid #30445e;border-radius:.5rem;padding:.6rem}a{color:#67d8ff}pre{white-space:pre-wrap;overflow-wrap:anywhere}*{box-sizing:border-box}

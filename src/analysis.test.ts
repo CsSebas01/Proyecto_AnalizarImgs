@@ -1,0 +1,3 @@
+import { describe,it,expect } from 'vitest';
+import {detect,tag} from './analysis';
+describe('identificación y metadatos',()=>{it('reconoce JPEG y rechaza datos arbitrarios',()=>{expect(detect(new Uint8Array([255,216,255]))).toBe('JPEG');expect(detect(new Uint8Array([1,2,3]))).toBeNull()});it('conserva el modelo y fecha proporcionados sin deducirlos',()=>{const t={exif:{Model:{description:'SM-G780G'},DateTimeOriginal:{description:'2026:12:08 18:04:36'},OffsetTimeOriginal:{description:'+01:00'}}};expect(tag(t,'Model')).toBe('SM-G780G');expect(tag(t,'DateTimeOriginal')).toBe('2026:12:08 18:04:36');expect(tag(t,'OffsetTimeOriginal')).toBe('+01:00');expect(tag({},'Model')).toBe('')})});
