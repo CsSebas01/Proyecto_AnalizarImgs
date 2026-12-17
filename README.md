@@ -15,7 +15,7 @@ Instala Node.js, ejecuta `npm install`, `npm run dev`, `npm test` y `npm run bui
 1. Crea un proyecto Supabase nuevo y ejecuta `supabase.sql` en SQL Editor. Desactiva el registro público y crea los usuarios desde Authentication.
 2. En SQL Editor asigna el administrador con `insert into public.roles_phototrace (user_id, role) values ('UUID_DEL_ADMIN', 'admin');`, sustituyendo el UUID por el que muestra Authentication. Crea el segundo usuario en Authentication y activa su acceso desde el panel del administrador. Sin activación no podrá acceder a la biblioteca.
 3. Crea `.env.local` con `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` (clave pública publishable o anon). Nunca incluyas service_role, contraseñas ni fotografías en el repositorio.
-4. En Vercel importa el repositorio y configura las mismas dos variables públicas. Vite compila el sitio estático. El almacenamiento, autenticación y políticas se ejecutan en Supabase.
+4. En Vercel importa el repositorio y configura las mismas dos variables públicas. Para habilitar el alias `Pibble1`, añade `VITE_PIBBLE1_EMAIL` con el correo de esa cuenta; se incluye en el código público del navegador y no es una credencial secreta. Vite compila el sitio estático. El almacenamiento, autenticación y políticas se ejecutan en Supabase.
 
 El administrador puede seleccionar bibliotecas y descargar o eliminar imágenes, habilitar o deshabilitar el acceso a la biblioteca y asignar roles. La creación y eliminación de cuentas se realiza desde el panel de Supabase. Desactivar el acceso no desactiva el inicio de sesión de Supabase; bloquea las operaciones de almacenamiento. Limita la asignación del rol admin a personas de confianza.
 
